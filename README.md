@@ -45,6 +45,7 @@ Setup sends a test banner. If it doesn't appear, allow notifications for Script 
 - The first scan records existing results quietly. Future scans discover new PRs and stop tracking closed, merged or draft PRs.
 - Every minute while logged in and awake, the agent checks the latest commit. All reported jobs and commit statuses must finish, including optional checks. A failure alone doesn't end the wait. PRs without checks stay quiet.
 - The external `QA-Automation` commit status also gets an alert when it finishes. If everything finishes together you get one banner.
+- When a tracked PR disappears from the open list, PR Watch checks it directly. A confirmed merge sends one notification with the target branch, even if auto-merge skipped the readiness alert. Closing a PR without merging or returning it to draft is silent.
 - A PR that later becomes mergeable gets a readiness alert. GitHub's CLEAN and UNSTABLE states allow merging, including with optional failures. Branch policies and your permissions still apply.
 - New commits and reruns can alert again. Checks registered after a scan may produce a later update. Polling can miss transitions between scans. GitHub search supports up to 1,000 matching PRs.
 

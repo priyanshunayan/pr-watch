@@ -253,6 +253,7 @@ func scan(monitor bool) error {
 	if !monitor {
 		return nil
 	}
+	reconcile(prev, next, lookup, notify)
 	b, err := json.Marshal(next)
 	if err != nil {
 		return err
