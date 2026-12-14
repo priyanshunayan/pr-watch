@@ -51,3 +51,27 @@ func TestMergeBetweenPolls(t *testing.T) {
 		})
 	}
 }
+
+func TestRetryFailedMergeNotification(t *testing.T) {
+	const url = "https://github.com/example/project/pull/42"
+	tracked := map[string]snapshot{url: {SHA: "abc"}}
+	view := func(context.Context, string) (disposition, error) {
+		return disposition{State: "MERGED", BaseRefName: "main"}, nil
+	}
+	attempts := 0
+	send := func(string, string, string) error {
+		attempts++
+		if attempts == 1 {
+			return errors.New("permission denied")
+		}
+		return nil
+	}
+	for _, want := range []int{1, 2, 2} {
+		next := map[string]snapshot{}
+		reconcile(tracked, next, view, send)
+		if attempts != want {
+			t.Fatalf("got %d attempts, want %d", attempts, want)
+		}
+		tracked = next
+	}
+}

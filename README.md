@@ -23,13 +23,13 @@ Sign in with [GitHub CLI](https://cli.github.com/) using `gh auth login`. Use a 
 )
 ```
 
-To build from source, install Go 1.22+ and run:
+To build from source, install Xcode Command Line Tools and Go 1.22+ and run:
 
 ```sh
 gh repo clone priyanshunayan/pr-watch && cd pr-watch && ./install.sh
 ```
 
-Setup sends a test banner. If it doesn't appear, allow notifications for Script Editor in System Settings → Notifications and check Focus settings. PR titles can appear on the lock screen. Use a saved GitHub CLI login available to background processes.
+Setup sends a test banner. If it doesn't appear, allow notifications for PR Watch in System Settings → Notifications and check Focus settings. PR titles can appear on the lock screen. Use a saved GitHub CLI login available to background processes.
 
 ## Commands
 
@@ -58,8 +58,8 @@ gh pr-watch stop
 gh extension remove pr-watch
 ```
 
-To remove the remaining binary and history, delete `~/.local/share/pr-watch/` and `~/Library/Application Support/pr-watch/`.
+To remove the remaining binary and history, delete `~/Applications/PR Watch.app`, `~/.local/share/pr-watch/` and `~/Library/Application Support/pr-watch/`.
 
 ## Development
 
-Run `go test ./...` and `go vet ./...`. Run `./package.sh` to build both macOS archives. Pushing a version tag such as `v0.1.0` runs the release workflow.
+Run `go test ./...` and `go vet ./...`. On macOS, run `./package.sh` to build both macOS archives. Pushing a version tag such as `v0.1.0` runs the release workflow.

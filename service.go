@@ -1,12 +1,14 @@
 package main
 
 import (
+	"context"
 	"encoding/xml"
 	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 )
 
 const agent = "com.github.priyanshunayan.pr-watch"
@@ -14,9 +16,14 @@ const agent = "com.github.priyanshunayan.pr-watch"
 var dir, plist, domain string
 
 func notify(title, subtitle, body string) error {
-	cmd := exec.Command("/usr/bin/osascript", "-e", `on run argv
- display notification (item 3 of argv) with title (item 1 of argv) subtitle (item 2 of argv) sound name "Glass"
-end run`, "--", title, subtitle, body)
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return err
+	}
+	helper := filepath.Join(home, "Applications", "PR Watch.app", "Contents", "MacOS", "PRWatch")
+	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, helper, title, subtitle, body)
 	cmd.Stderr = os.Stderr
 	return cmd.Run()
 }
@@ -82,7 +89,7 @@ func setup() error {
 	if err = cmd.Run(); err != nil {
 		return err
 	}
-	fmt.Println("Monitoring every minute. Allow Script Editor notifications in System Settings.")
+	fmt.Println("Monitoring every minute. Allow PR Watch notifications in System Settings.")
 	return notify("PR Watch", "Monitoring enabled", "You'll hear when checks finish.")
 }
 func run() error {

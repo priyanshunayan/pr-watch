@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#7161ec"/><stop offset="1" stop-color="#31135d"/></linearGradient>
+ <linearGradient id="plumes" x2="0" y2="1"><stop stop-color="#ffab45"/><stop offset="1" stop-color="#fa563c"/></linearGradient>
+ <clipPath id="tile"><rect x="40" y="40" width="432" height="432" rx="102"/></clipPath>
+</defs>
+<g clip-path="url(#tile)">
+<rect width="512" height="512" fill="url(#sky)"/>
+<path fill="url(#plumes)" stroke="#251435" stroke-width="14" d="M78 510L96 325Q56 246 99 173L75 79Q88 70 180 129Q205 118 238 120L208 86L270 106L277 71L307 124L423 86L398 183Q445 260 392 326L420 510"/>
+<ellipse cx="243" cy="483" rx="121" ry="116" fill="#ffce78"/>
+<path d="M180 403l17 14 16-14m21 31 17 14 16-14" stroke="#ed8845" stroke-width="12" fill="none" stroke-linecap="round"/>
+<g stroke="#251435" stroke-width="14" fill="#fffbea">
+<circle cx="159" cy="257" r="99"/><circle cx="343" cy="232" r="93"/>
+<path d="M211 334Q246 307 283 331L253 381Q244 392 211 334Z" fill="#ffbc1f" stroke-linejoin="round"/>
+</g>
+<g fill="#21142e"><circle cx="187" cy="239" r="47"/><circle cx="320" cy="254" r="39"/></g>
+<g fill="white"><circle cx="170" cy="222" r="15"/><circle cx="308" cy="240" r="12"/></g>
+<circle cx="388" cy="390" r="76" stroke="#231832" stroke-width="14" fill="#4bffa5"/>
+<path d="M348 389l28 28 53-59" stroke="#15313a" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g></svg>

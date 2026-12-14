@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>PRWatch</string>
+<key>CFBundleIdentifier</key><string>com.github.priyanshunayan.pr-watch.notifications</string>
+<key>CFBundleName</key><string>PR Watch</string>
+<key>CFBundleIconFile</key><string>owl.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSUIElement</key><true/>
+</dict></plist>
