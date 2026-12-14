@@ -2,6 +2,15 @@
 
 Get a Mac notification when checks finish on any open, non-draft PR you authored on GitHub.com. Run `gh pr-watch status` for a live list with PR links.
 
+## macOS notifications
+
+These screenshots show the same example PR when QA passes and after it merges.
+
+<p align="center">
+  <img src="docs/images/ready.svg" width="380" alt="PR Watch notification for octocat/hello-world#42 showing QA success and readiness to merge">
+  <img src="docs/images/merged.svg" width="380" alt="PR Watch notification confirming octocat/hello-world#42 merged into main">
+</p>
+
 ## Install or update
 
 Sign in with [GitHub CLI](https://cli.github.com/) using `gh auth login`. Use a recent version with `gh api --slurp`. Paste this block in Terminal. It downloads a prebuilt binary for your Mac and installs the background agent for your account.
